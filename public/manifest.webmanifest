@@ -1,0 +1,16 @@
+{
+  "name": "Haulivo",
+  "short_name": "Haulivo",
+  "description": "AI dispatch software that predicts trip durations and flags deliveries likely to miss their arrival windows, so haulage and distribution fleets can adjust plans before customers call.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
