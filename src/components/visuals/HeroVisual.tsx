@@ -1,4 +1,4 @@
-import { AlertTriangle, BookOpen, Check, CloudRain, ShieldCheck, Sparkles } from 'lucide-react'
+import { AlertTriangle, BookOpen, Check, CloudRain, MessageSquare, Satellite, ShieldCheck, Sparkles } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { business } from '../../config/business'
 import { cn } from '../../lib/cn'
@@ -10,7 +10,7 @@ const W = business.workspace
 const label = (i: number) => L[i % L.length]!
 const H = hash(business.slug)
 /** Per-site KPI values so no two forecast visuals show the same numbers. */
-const KPI = [62 + (H % 33), 3 + ((H >> 5) % 24), 71 + ((H >> 9) % 27)]
+const KPI = [62 + (H % 33), 3 + ((H >>> 5) % 24), 71 + ((H >>> 9) % 27)]
 
 /** A window frame used by every hero visual. */
 export function Frame({ title, children, className, status }: { title: string; children: ReactNode; className?: string; status?: string }) {
@@ -94,7 +94,7 @@ function DocumentV() {
             return (
               <div key={l} className={cn('rounded-ctl border px-2.5 py-1.5 transition-all duration-500 hairline', shown ? 'translate-x-0 bg-surface opacity-100' : 'translate-x-3 opacity-0')}>
                 <p className="font-mono text-[0.58rem] uppercase tracking-wider text-faint">{k}</p>
-                <p className="truncate text-xs text-ink">{v?.trim() ?? '—'}</p>
+                <p className="truncate text-xs text-ink">{v?.trim() ?? '·'}</p>
               </div>
             )
           })}
@@ -175,7 +175,7 @@ function Sensor() {
       </div>
       <div className={cn('mt-3 flex items-center gap-2 rounded-ctl px-3 py-2 text-xs transition-all duration-500', n % 10 > 5 ? 'bg-bad/10 text-bad' : 'bg-good/10 text-good')}>
         <span className="h-1.5 w-1.5 rounded-full bg-current" />
-        {n % 10 > 5 ? `Unusual reading on ${rows[1]} — sent to an operator for review` : 'All readings within expected range'}
+        {n % 10 > 5 ? `Unusual reading on ${rows[1]}, sent to an operator for review` : 'All readings within expected range'}
       </div>
     </Frame>
   )
@@ -221,7 +221,7 @@ function Network() {
             <div key={k} className="rounded-ctl bg-raised/70 px-2.5 py-2">
               <p className="truncate text-[0.62rem] text-faint">{label(busy + k)}</p>
               <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-ink/10">
-                <div className="h-full rounded-full bg-gradient-to-r from-accent2 to-accent transition-all duration-1000" style={{ width: `${v}%` }} />
+                <div className="h-full rounded-full bg-accent transition-all duration-1000" style={{ width: `${v}%` }} />
               </div>
               <p className="mt-1 font-mono text-[0.62rem] text-soft">{v}% forecast load</p>
             </div>
@@ -302,7 +302,7 @@ function Redaction() {
   const n = useClock(900)
   const tokens = [
     { t: 'Customer ' }, { t: L[0]!, k: 'NAME' }, { t: ' asked to change the delivery to ' }, { t: L[1]!, k: 'ADDRESS' },
-    { t: '. Call back on ' }, { t: L[2]!, k: 'PHONE' }, { t: ' or email ' }, { t: L[3]!, k: 'EMAIL' }, { t: '. Order ' }, { t: L[4] ?? '#48213', k: 'ORDER' }, { t: ' — discreet packaging requested.' },
+    { t: '. Call back on ' }, { t: L[2]!, k: 'PHONE' }, { t: ' or email ' }, { t: L[3]!, k: 'EMAIL' }, { t: '. Order ' }, { t: L[4] ?? '#48213', k: 'ORDER' }, { t: '. Discreet packaging requested.' },
   ]
   const sensitive = tokens.filter((x) => x.k)
   const done = n % (sensitive.length + 3)
@@ -399,8 +399,8 @@ function Compare() {
   return (
     <Frame title="versions/compare">
       <div className="mb-3 flex items-center justify-between text-[0.68rem] font-mono text-faint">
-        <span className="rounded bg-raised px-2 py-0.5">v{3 + (n % 2)}.0 — previous</span>
-        <span className="rounded bg-accent/15 px-2 py-0.5 text-accent">v{4 + (n % 2)}.0 — current</span>
+        <span className="rounded bg-raised px-2 py-0.5">v{3 + (n % 2)}.0 · previous</span>
+        <span className="rounded bg-accent/15 px-2 py-0.5 text-accent">v{4 + (n % 2)}.0 · current</span>
       </div>
       <div className="space-y-1.5">
         {rows.map((r) => {
@@ -584,8 +584,8 @@ function Learning() {
             const pct = built ? 35 + (((n + i) * 17) % 60) : 0
             return (
               <div key={l} className={cn('rounded-ctl border px-2.5 py-1.5 transition-all duration-500 hairline', built ? 'translate-x-0 bg-surface opacity-100' : 'translate-x-3 opacity-30')}>
-                <div className="flex items-center justify-between text-[0.68rem]"><span className="truncate text-ink">{l}</span><span className="font-mono text-faint">{built ? `${pct}%` : '—'}</span></div>
-                <div className="mt-1 h-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-gradient-to-r from-accent2 to-accent transition-all duration-1000" style={{ width: `${pct}%` }} /></div>
+                <div className="flex items-center justify-between text-[0.68rem]"><span className="truncate text-ink">{l}</span><span className="font-mono text-faint">{built ? `${pct}%` : '·'}</span></div>
+                <div className="mt-1 h-1 overflow-hidden rounded-full bg-ink/10"><div className="h-full rounded-full bg-accent transition-all duration-1000" style={{ width: `${pct}%` }} /></div>
               </div>
             )
           })}
@@ -608,6 +608,99 @@ function Learning() {
   )
 }
 
+/** A satellite pass sweeps a field grid coloured by crop vigour; district yield forecasts update. */
+function Yield() {
+  const n = useClock(1600)
+  const cols = 10
+  const rows = 6
+  const sweep = n % (cols + 2)
+  const districts = L.slice(0, 4)
+  return (
+    <Frame title="yield/season-forecast" status="satellite pass">
+      <div className="relative overflow-hidden rounded-ctl border hairline" style={{ background: 'color-mix(in oklab, var(--color-raised) 80%, var(--color-accent3))' }}>
+        <div className="grid gap-[3px] p-2" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
+          {Array.from({ length: cols * rows }, (_, i) => {
+            const c = i % cols
+            const seen = c < sweep
+            const v = (Math.sin(i * 1.7) * 0.5 + 0.5) * 0.7 + ((i * 7) % 5) / 16
+            const stressed = v < 0.32
+            return (
+              <span
+                key={i}
+                className="aspect-[1.3] rounded-[3px] transition-all duration-700"
+                style={{
+                  background: seen
+                    ? stressed
+                      ? 'color-mix(in oklab, var(--color-accent3) 75%, var(--color-bad))'
+                      : `color-mix(in oklab, var(--color-accent) ${Math.round(35 + v * 60)}%, var(--color-raised))`
+                    : 'color-mix(in oklab, var(--color-ink) 8%, transparent)',
+                  transitionDelay: `${(i % cols) * 25}ms`,
+                }}
+              />
+            )
+          })}
+        </div>
+        <div className="pointer-events-none absolute inset-y-0 w-10 bg-gradient-to-r from-transparent via-white/40 to-transparent transition-all duration-1000" style={{ left: `${(sweep / cols) * 100 - 6}%` }} />
+        <span className="absolute right-2 top-2 flex items-center gap-1 rounded bg-surface/85 px-1.5 py-0.5 font-mono text-[0.55rem] text-soft backdrop-blur"><Satellite className="h-3 w-3 text-accent" /> pass {String(140 + (n % 9)).padStart(3, '0')}</span>
+      </div>
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        {districts.map((d, i) => {
+          const v = 1.6 + (((n + i * 3) * 7) % 14) / 10
+          const delta = (((n + i) * 13) % 24) - 9
+          return (
+            <div key={d} className="rounded-ctl bg-raised/70 px-2.5 py-2">
+              <p className="truncate text-[0.62rem] text-faint">{d}</p>
+              <p className="mt-0.5 flex items-baseline justify-between"><span className="display text-base text-ink">{v.toFixed(1)} t/ha</span><span className={cn('font-mono text-[0.6rem]', delta < 0 ? 'text-bad' : 'text-good')}>{delta > 0 ? '+' : ''}{delta}%</span></p>
+            </div>
+          )
+        })}
+      </div>
+    </Frame>
+  )
+}
+
+/** A river gauge rises toward warning levels; community alerts are drafted for officers to send. */
+function River() {
+  const n = useClock(1300)
+  const pts = 24
+  const phase = n % 30
+  const level = (i: number) => 30 + Math.min(58, Math.max(0, (i + phase - 14) * 3.2)) + Math.sin(i / 2) * 3
+  const x = (i: number) => 10 + i * (300 / (pts - 1))
+  const y = (v: number) => 140 - v * 1.3
+  const line = Array.from({ length: pts }, (_, i) => `${i ? 'L' : 'M'} ${x(i).toFixed(1)} ${y(level(i)).toFixed(1)}`).join(' ')
+  const now = level(pts - 1)
+  const stage = now > 75 ? 2 : now > 55 ? 1 : 0
+  const alerts = L.slice(0, 3)
+  return (
+    <Frame title="gauge/benue-makurdi" status={stage === 2 ? 'warning' : 'monitoring'}>
+      <svg viewBox="0 0 320 150" className="w-full">
+        <rect x="0" y={y(100)} width="320" height={y(75) - y(100)} fill="var(--color-bad)" opacity=".08" />
+        <rect x="0" y={y(75)} width="320" height={y(55) - y(75)} fill="var(--color-warn)" opacity=".08" />
+        <line x1="0" x2="320" y1={y(75)} y2={y(75)} stroke="var(--color-bad)" strokeDasharray="4 4" strokeOpacity=".6" />
+        <line x1="0" x2="320" y1={y(55)} y2={y(55)} stroke="var(--color-warn)" strokeDasharray="4 4" strokeOpacity=".6" />
+        <text x="316" y={y(75) - 4} textAnchor="end" fontSize="8" fill="var(--color-bad)" fontFamily="var(--font-mono)">WARNING</text>
+        <text x="316" y={y(55) - 4} textAnchor="end" fontSize="8" fill="var(--color-warn)" fontFamily="var(--font-mono)">WATCH</text>
+        <path d={`${line} L ${x(pts - 1)} 150 L ${x(0)} 150 Z`} fill="var(--color-accent2)" opacity=".18" />
+        <path d={line} fill="none" stroke="var(--color-accent)" strokeWidth="2.5" style={{ transition: 'd 1s' }} />
+        <circle cx={x(pts - 1)} cy={y(now)} r="4" fill="var(--color-accent)"><animate attributeName="r" values="4;8;4" dur="1.4s" repeatCount="indefinite" /></circle>
+      </svg>
+      <div className="mt-1 flex items-center justify-between text-[0.68rem]">
+        <span className="font-mono text-soft">Level {(now / 10).toFixed(2)} m · +{(0.4 + (phase % 5) * 0.1).toFixed(1)} m in 24h</span>
+        <span className={cn('rounded px-1.5 py-0.5 font-mono text-[0.6rem]', stage === 2 ? 'bg-bad/15 text-bad' : stage === 1 ? 'bg-warn/15 text-warn' : 'bg-good/15 text-good')}>{['Normal', 'Watch', 'Warning'][stage]}</span>
+      </div>
+      <div className="mt-3 space-y-1.5">
+        {alerts.map((a, k) => (
+          <div key={`${stage}-${k}`} className={cn('flex items-center gap-2 rounded-ctl border px-2.5 py-1.5 text-[0.68rem] transition-all duration-500 hairline', k < stage + 1 ? 'animate-fade-up bg-surface opacity-100' : 'opacity-35')} style={{ animationDelay: `${k * 90}ms` }}>
+            <MessageSquare className="h-3.5 w-3.5 shrink-0 text-accent" />
+            <span className="flex-1 truncate text-ink">{a}</span>
+            <span className="font-mono text-[0.58rem] text-faint">{k < stage + 1 ? 'draft · officer sends' : 'queued'}</span>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  )
+}
+
 const MAP = {
   vision: Vision,
   document: DocumentV,
@@ -624,14 +717,15 @@ const MAP = {
   zones: Zones,
   flood: Flood,
   learning: Learning,
+  yield: Yield,
+  river: River,
 }
 
 export function HeroVisual({ className }: { className?: string }) {
   const C = MAP[business.hero.visual]
   return (
     <div className={cn('relative', className)}>
-      <div className="absolute -inset-8 -z-10 rounded-[40px] bg-gradient-to-br from-accent/20 via-accent2/10 to-transparent blur-3xl" />
-      <C />
+            <C />
     </div>
   )
 }

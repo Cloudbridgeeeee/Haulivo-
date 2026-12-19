@@ -1,31 +1,34 @@
-/* Generated from src/config/business.ts — edit the theme there. */
+/* Brand tokens for Haulivo. Asphalt and signal yellow: the colours of the road and the dispatch board.
+   Generated from the theme in src/config/business.ts. */
 @theme {
   --font-display: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 
-  --color-canvas: #101012;
-  --color-surface: #18181b;
-  --color-raised: #222226;
-  --color-ink: #f5f3ee;
-  --color-soft: #b4b0a8;
-  --color-faint: #7c7870;
-  --color-line: #e8e2d6;
-  --color-accent: #ff8a1f;
-  --color-accent2: #36d1c4;
-  --color-accent3: #ffd166;
-  --color-on-accent: #1a0d00;
-  --color-good: #4ad08a;
-  --color-warn: #ffc145;
-  --color-bad: #ff5d5d;
+  --color-canvas: #f3f2ee;
+  --color-surface: #fafaf9;
+  --color-raised: #e3e2df;
+  --color-ink: #0e1216;
+  --color-soft: #4e5152;
+  --color-faint: #8c8d8d;
+  --color-line: #0e1216;
+  --color-accent: #1f2a36;
+  --color-accent2: #f5c542;
+  --color-accent3: #f4e3b4;
+  --color-mint: #d7d8d6;
+  --color-deep: #161e27;
+  --color-on-accent: #f3f2ee;
+  --color-good: #2f7d5b;
+  --color-warn: #c98a1e;
+  --color-bad: #c2412d;
 
-  --radius-card: 8px;
-  --radius-ctl: 6px;
-  --radius-btn: 6px;
+  --radius-card: 22px;
+  --radius-ctl: 12px;
+  --radius-btn: 999px;
 }
 
 :root {
-  color-scheme: dark;
-  --display-weight: 800;
+  color-scheme: light;
+  --display-weight: 650;
   --display-tracking: -0.03em;
 }

@@ -1,4 +1,4 @@
-# Haulivo — proposed AWS architecture
+# Haulivo: proposed AWS architecture
 
 Haulivo is designed on AWS to ingest live vehicle data, run geospatial predictions at fleet scale and keep each operator's routes and customers private.
 
@@ -59,16 +59,16 @@ Drafts customer ETA updates and weekly performance summaries from confirmed data
 
 ## Principles
 
-- **Your routes stay yours** — Fleet data is isolated per operator and never used to train another customer's models.
-- **Predictions with ranges** — Every ETA comes with a range so dispatchers know how sure it is.
-- **Pay per active vehicle** — Costs follow fleet size, not idle infrastructure.
+- **Your routes stay yours**. Fleet data is isolated per operator and never used to train another customer's models.
+- **Predictions with ranges**. Every ETA comes with a range so dispatchers know how sure it is.
+- **Pay per active vehicle**. Costs follow fleet size, not idle infrastructure.
 
 ## Safeguards
 
-- **Dispatchers decide** — Haulivo suggests schedule and route changes. A dispatcher approves every one.
-- **Reasons on every flag** — Each risk flag shows whether loading, road or dwell time is driving it.
-- **Not a driver scorecard** — Predictions are about trips and sites. They are never used to rank or discipline drivers.
-- **Location data protected** — Vehicle positions are encrypted, access-controlled and retained only as long as agreed.
+- **Dispatchers decide**. Haulivo suggests schedule and route changes. A dispatcher approves every one.
+- **Reasons on every flag**. Each risk flag shows whether loading, road or dwell time is driving it.
+- **Not a driver scorecard**. Predictions are about trips and sites. They are never used to rank or discipline drivers.
+- **Location data protected**. Vehicle positions are encrypted, access-controlled and retained only as long as agreed.
 
 ## MVP scope
 
