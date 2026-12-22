@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="#f3f2ee"/>
+  <rect width="1200" height="630" fill="#faf5e4"/>
   <rect x="770" y="0" width="430" height="630" fill="#1f2a36"/>
   <g transform="translate(80 78) scale(0.9)"><rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#1f2a36" stroke-width="7" /><rect x="20" y="20" width="24" height="24" rx="4" fill="#f5c542" /></g>
   <text x="152" y="122" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="38" font-weight="600" fill="#0e1216" letter-spacing="-1">Haulivo</text>
@@ -7,8 +7,8 @@
   <text x="80" y="376" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="600" fill="#0e1216" letter-spacing="-2">need attention before</text>
   <text x="80" y="452" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="64" font-weight="600" fill="#0e1216" letter-spacing="-2">customers call.</text>
   <rect x="80" y="498" width="160" height="6" rx="3" fill="#f5c542"/>
-  <g transform="translate(820 150) scale(3.2)"><rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#f5c542" stroke-width="7" /><rect x="20" y="20" width="24" height="24" rx="4" fill="#f3f2ee" /></g>
-  <text x="820" y="420" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#f3f2ee" fill-opacity=".85">Better dispatch</text>
-  <text x="820" y="454" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#f3f2ee" fill-opacity=".85">decisions for</text>
-  <text x="820" y="488" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#f3f2ee" fill-opacity=".85">difficult delivery</text>
+  <g transform="translate(820 150) scale(3.2)"><rect x="6" y="6" width="52" height="52" rx="10" fill="none" stroke="#f5c542" stroke-width="7" /><rect x="20" y="20" width="24" height="24" rx="4" fill="#faf5e4" /></g>
+  <text x="820" y="420" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#faf5e4" fill-opacity=".85">Better dispatch</text>
+  <text x="820" y="454" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#faf5e4" fill-opacity=".85">decisions for</text>
+  <text x="820" y="488" font-family="Archivo, Inter, Helvetica, Arial, sans-serif" font-size="26" fill="#faf5e4" fill-opacity=".85">difficult delivery</text>
 </svg>
